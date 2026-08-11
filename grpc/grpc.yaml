@@ -1,0 +1,14 @@
+services:
+  sync-grpc:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - "${APP_GRPC_PORT:-50051}:${APP_GRPC_PORT:-50051}"
+    env_file:
+      ../.env
+    networks:
+        - backend
+
+    volumes:
+      - imapsync_log:/log/imapsync

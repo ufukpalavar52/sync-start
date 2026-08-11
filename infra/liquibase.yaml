@@ -1,0 +1,19 @@
+services:
+  liquibase:
+    build: ./liquibase
+    env_file:
+      - ../.env
+    volumes:
+      - ./liquibase:/liquibase/changelog
+    networks:
+      - backend
+    environment:
+      - LIQUIBASE_COMMAND_CHANGELOG_FILE=/liquibase/changelog/changelog.yaml
+      - LIQUIBASE_SEARCH_PATH=/liquibase/changelog
+    command:
+      - --url=jdbc:postgresql://${DB_HOST}:5432/${DB_DATABASE}
+      - --driver=org.postgresql.Driver
+      - --username=${DB_USER}
+      - --password=${DB_PASSWORD}
+      - --changeLogFile=changelog.yaml
+      - update

@@ -1,0 +1,16 @@
+include:
+    - gateway/gateway.yaml
+    - grpc/grpc.yaml
+    - handler/handler.yaml
+    - panel/panel.yaml
+    - infra/rabbitmq.yaml
+    - infra/redis.yaml
+    - infra/postgre.yaml
+    - infra/liquibase.yaml
+networks:
+    backend:
+        driver: bridge
+    frontend:
+        driver: bridge
+volumes:
+    imapsync_log:

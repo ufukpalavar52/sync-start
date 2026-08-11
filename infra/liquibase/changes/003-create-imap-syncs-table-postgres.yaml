@@ -1,0 +1,125 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-imap-syncs-table
+      author: Ufuk Palavar
+      changes:
+        - createTable:
+            schemaName: public
+            tableName: imap_syncs
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_imap_syncs
+              - column:
+                  name: transaction_id
+                  type: varchar(255)
+              - column:
+                  name: source_host
+                  type: varchar(255)
+              - column:
+                  name: source_user
+                  type: varchar(255)
+              - column:
+                  name: source_auth_user
+                  type: varchar(255)
+              - column:
+                  name: source_password
+                  type: text
+              - column:
+                  name: source_ssl
+                  type: boolean
+                  defaultValueBoolean: false
+              - column:
+                  name: source_tenant_id
+                  type: varchar(255)
+              - column:
+                  name: source_client_id
+                  type: varchar(255)
+              - column:
+                  name: source_client_secret
+                  type: text
+              - column:
+                  name: source_port
+                  type: integer
+              - column:
+                  name: dest_host
+                  type: varchar(255)
+              - column:
+                  name: dest_user
+                  type: varchar(255)
+              - column:
+                  name: dest_auth_user
+                  type: varchar(255)
+              - column:
+                  name: dest_password
+                  type: text
+              - column:
+                  name: dest_ssl
+                  type: boolean
+                  defaultValueBoolean: false
+              - column:
+                  name: dest_tenant_id
+                  type: varchar(255)
+              - column:
+                  name: dest_client_id
+                  type: varchar(255)
+              - column:
+                  name: dest_client_secret
+                  type: text
+              - column:
+                  name: dest_port
+                  type: integer
+              - column:
+                  name: skip_header
+                  type: jsonb
+              - column:
+                  name: status
+                  type: varchar(50)
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_imap_syncs_user_id
+                    references: public.users(id) # SQL'de belirtilen public.users referansının standart varsayımı id'dir
+                    deleteCascade: true
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: timestamp with time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: encryption_version
+                  type: varchar(20)
+                  defaultValue: v1
+                  constraints:
+                    nullable: false
+              - column:
+                  name: exclude_folders
+                  type: varchar(255)
+              - column:
+                  name: finish_time
+                  type: double precision
+
+        - createIndex:
+            schemaName: public
+            tableName: imap_syncs
+            indexName: idx_imap_syncs_transaction_id
+            columns:
+              - column:
+                  name: transaction_id
+
+        - createIndex:
+            schemaName: public
+            tableName: imap_syncs
+            indexName: idx_imap_syncs_user_id
+            columns:
+              - column:
+                  name: user_id

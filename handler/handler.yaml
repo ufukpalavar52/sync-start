@@ -1,0 +1,15 @@
+services:
+  sync-handler:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    env_file:
+      - ../.env
+    depends_on:
+      - rabbitmq
+      - sync-grpc
+    networks:
+        - backend
+    volumes:
+      - imapsync_log:/log/imapsync

@@ -1,0 +1,19 @@
+services:
+  sync-gw:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    container_name: imap.sync-gw
+    ports:
+      - "${IMAPSYNC_GW_PORT:-8080}:8080"
+    depends_on:
+      - rabbitmq
+      - redis
+      - sync-grpc
+    restart: always
+    env_file:
+      - ../.env
+    networks:
+      - backend
+      - frontend
+

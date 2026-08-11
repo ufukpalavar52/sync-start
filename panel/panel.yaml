@@ -1,0 +1,18 @@
+services:
+  sync-panel:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      args:
+        - NODE_ENV=production
+    ports:
+      - "${IMAP_SYNC_PANEL_PORT:-3000}:3000"
+    depends_on:
+      - sync-gw
+    networks:
+        - frontend
+    environment:
+      - API_BASE_URL=${API_GW_BASE_URL}/api
+      - NEXT_PUBLIC_API_BASE_URL=${API_GW_BASE_URL}/api
+    env_file:
+      - ../.env
